@@ -1,0 +1,15 @@
+muyu,,重复打印指定文本
+maxval,,求两个数的最大值
+squaresum,,多个数的平方之和
+printname,,以两种方式打印姓名
+scope0,,两个变量的作用域
+scope1,,三个变量的作用域
+scope2,,嵌套的变量作用域
+findroot2,,将求平方根的二分查找算法扩展至求n次方根
+findroot3,,将求平方根的二分查找算法扩展至求n次方根,添加函数规范
+import0,circle,使用import语句加载模块
+import1,circle,使用import语句的变种加载模块
+import2,circle,使用import语句的变种加载模块，并用as指定别名
+import3,circle,使用import语句的变种加载模块中的函数，并用as指定别名
+libmath,,使用数学库math模块的例子
+libstring,,使用字符串库string的例子

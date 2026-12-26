@@ -1,0 +1,12 @@
+cuberoot0,,使用while语句寻找完全立方数的立方根,假设x是正整数
+cuberoot1,,使用while语句寻找完全立方数的立方根,假设x是整数
+cuberoot2,,使用for语句寻找完全立方数的立方根,假设x是整数
+range,,遍历整数列表
+in,,对字符串中的数字进行求和，并输出最后的总数
+split,,计算字符串中浮点数的平均数
+binary1,,将十进制整数转换为二进制整数
+binary2,,将十进制数转换为二进制数
+approximation,,比较浮点数的计算误差
+squareroot0,,使用穷举法求平方根
+squareroot1,,使用二分法求平方根
+squareroot2,,使用牛顿-拉弗森法求平方根

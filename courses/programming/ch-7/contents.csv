@@ -1,0 +1,14 @@
+class0,,类的实例化
+class1,,类的方法实现
+class2,,类的方法实现于模块
+coordinate,class2,调用坐标模块
+class3,,类的__str__方法实现
+class4,,类的__sub__方法实现
+intsetmod,,一个整数集合,集合的值由一个整数数组self.vals表示,集合中的每个整数在self.vals中只出现一次
+intset,intsetmod,对整数集合的操作
+date,,datetime模块的使用
+person0,,人类的抽象,包括人类常用属性（如姓名和生日）
+person1,,人类的抽象,包括人类常用属性（如姓名和生日）,包含__lt__方法实现
+sjtuperson,,交大人的抽象,包括人类常用属性（如姓名和生日）以及交大学号
+sjtustudent,,交大本科生和研究生的抽象
+grades,,成绩列表,每个学生可记录多次成绩,成绩报告展示平均成绩

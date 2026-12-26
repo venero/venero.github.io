@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>PyScript for CS1001 by Shengan Zheng</title>
+    <link rel="icon" href="images/sjtupy.png" />
+    <!-- alpha => latest -->
+    <!-- <link rel="stylesheet" href="https://pyscript.net/releases/2022.06.1/pyscript.css" />
+    <script defer src="https://pyscript.net/releases/2022.06.1/pyscript.js"></script> -->
+    <!-- <link rel="stylesheet" href="https://pyscript.net/releases/2023.05.1/pyscript.css" />
+    <script defer src="https://pyscript.net/releases/2023.05.1/pyscript.js"></script> -->
+    <link rel="stylesheet" href="pyscript/2305/pyscript.css" />
+    <script defer src="pyscript/2305/pyscript.js"></script>
+    <!-- <link rel="stylesheet" href="pyscript/pyscript.css" />
+    <script defer src="pyscript/pyscript.js"></script> -->
+    <!-- <style>body {zoom:2.5;}</style> -->
+  </head>
+  <body>
+    <table>
+      <tr>
+        <div style='float: left; text-align: left' id="title"></div>
+        <div style='float: right; text-align: right' id="refresh"></div>
+        <div style='float: right; text-align: right' id="reload-result"></div>
+        <div style='float: right; text-align: right' id="reload-norepl"></div>
+        <div style='float: right; text-align: right' id="title-path"></div>
+      </tr>
+    </table>
+    <br>
+    <!-- <div id="box"><embed id="CodeNumber" type="text/html" src="44.py"></div> -->
+    <script>
+      function getQueryString(name) {
+        var reg = new RegExp("(^|&)"+ name +"=([^&]*)(&|$)");
+        var r = window.location.search.substr(1).match(reg);
+        if (r!=null) return decodeURI(r[2]); return null;
+      }
+      // Mode result: show python result
+      // Mode norepl: don't show python repl
+      // Example: pyscript.html?py=hello
+      var py = getQueryString("py");
+      if (!py) py="welcome"
+      var ch = getQueryString("ch");
+      var pypath = getQueryString("pypath");
+      var norepl = getQueryString("norepl");
+      var result = getQueryString("result");
+      var pyurl = "" + py + ".py";
+      if (ch) pyurl = "ch-" + ch + "/" + py + ".py";
+      // var pyurl = "https://raw.githubusercontent.com/cisc106/hello-world/master/" + py + ".py";
+      // document.getElementById("title").innerHTML = document.getElementById("CodeNumber").outerHTML;
+
+      var argpy = "py="+py;
+      var argch = "";
+      var argpypath = "";
+      var argnorepl = "";
+      var argresult = "";
+      if (ch) argch = "&ch="+ch;
+      if (pypath) argpypath = "&pypath="+pypath;
+      if (norepl) argnorepl = "&norepl="+norepl;
+      if (result) argresult = "&result="+result;
+
+      document.getElementById("title").innerHTML = "<b>Code #" + py + "</b>";
+      // if (pypath) document.getElementById("title-path").innerHTML = "Path&ensp;<font color=\"blue\">" + pypath + "</font>&ensp;";
+
+      document.getElementById("refresh").innerHTML = "<a href=\"#\" onClick=\"document.location.reload()\">Refresh</a>";
+
+      if (norepl) {
+        document.getElementById("reload-norepl").innerHTML = "REPL&ensp;<a href=\"pyscript.html?" + argpy + argch + argpypath + argresult + "\" onClick=\"document.location.reload()\"><font color=\"red\">off</font></a>&ensp;";
+      }
+      else {
+        document.getElementById("reload-norepl").innerHTML = "REPL&ensp;<a href=\"pyscript.html?" + argpy + argch + argpypath + "&norepl=1" + argresult + "\" onClick=\"document.location.reload()\"><font color=\"green\">on</font></a>&ensp;";
+      }
+
+      if (result) {
+        document.getElementById("reload-result").innerHTML = "Result&ensp;<a href=\"pyscript.html?" + argpy + argch + argpypath + argnorepl + "\" onClick=\"document.location.reload()\"><font color=\"green\">on</font></a>&ensp;";
+      }
+      else {
+        document.getElementById("reload-result").innerHTML = "Result&ensp;<a href=\"pyscript.html?" + argpy + argch + argpypath + argnorepl + "&result=1" + "\" onClick=\"document.location.reload()\"><font color=\"red\">off</font></a>&ensp;";
+      }
+
+    </script>
+
+    <table>
+      <tr>
+        <div id="displayBox" hidden=true>initializing</div>
+    <!-- <script>
+      document.getElementById("displayBox").innerHTML = "initializing";
+    </script> -->
+    <!-- <input type="text" id="displayBox" name="displayBox" value="0" hidden=true> -->
+
+
+    <!-- This is the current date and time, as computed by Python: -->
+    <!--  src="https://raw.githubusercontent.com/cisc106/hello-world/master/hello.py" -->
+    <!-- <py-script src="https://raw.githubusercontent.com/cisc106/hello-world/master/hello.py">
+    </py-script> -->
+    <!-- <py-repl id="test" auto-generate="true">
+    </py-repl> -->
+
+    <!-- <py-config>
+      terminal = false
+    </py-config> -->
+
+    <!-- style="font-size: 2em -->
+        <div id="py-path-shengan"></div>
+        <div id="py-repl-shengan"></div>
+        <div id="py-script-shengan"></div>
+        <div id="py-err-shengan"></div>
+      </tr>
+    </table>
+
+    <script>
+      if (pypath) document.getElementById("py-path-shengan").innerHTML = "<py-config>\n    terminal = false\n    [[fetch]]\n    from = \"./ch-"+ch+"/\"\n    files = [\""+pypath+".py\"]\n</py-config>";
+      else document.getElementById("py-path-shengan").innerHTML = "<py-config>\n    terminal = false\n</py-config>";
+
+      // if (py) alert(py);
+      // if (norepl) alert(norepl);
+      // if (pypath) alert(pypath);
+      // if (result) alert(result);
+      var ready = false;
+      function urlToBlob() {
+        let file_url = pyurl
+        let xhr = new XMLHttpRequest();
+        pycode = "none"
+        xhr.open("get", file_url, true);
+        xhr.responseType = "blob";
+        xhr.onload = function () {
+          pycode = "xhr.onload"
+          if (this.status == 200) {
+            console.log(this.response)
+            const reader = new FileReader()
+            reader.onload = function () {
+              console.log('reader.result', reader.result)
+              pycode = reader.result
+              ready = true;
+            }
+            reader.readAsText(this.response);
+          }
+        };
+        xhr.send();
+      }
+      urlToBlob()
+
+      x = 0
+      var check = function() {
+        if (ready === true) {
+          if (!norepl) document.getElementById("py-repl-shengan").innerHTML = "<py-repl id=\"py-repl-code\" auto-generate=\"true\">"+pycode+"</py-repl>";
+          // if (pypath) document.getElementById("py-path-shengan").innerHTML = "<py-env>\n  - paths:\n    - ./ch-"+ch+"/"+pypath+".py\n</py-env>";
+          if (result) document.getElementById("py-script-shengan").innerHTML = "<py-script id=\"py-script-code\" >"+pycode+"</py-script>";
+          // document.getElementById("displayBox").value="code loaded";
+          document.getElementById("displayBox").innerHTML = "code loaded";
+          return;
+        }
+        
+        x = x+1
+        // document.getElementById("displayBox").value=x
+        document.getElementById("displayBox").innerHTML = x;
+        setTimeout(check, 100);
+      }
+      
+      check();
+      document.getElementById("py-repl-shengan").innerHTML.replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+
+    </script>
+    <!-- <iframe ></iframe> -->
+    <!-- from datetime import datetime
+    now = datetime.now()
+    now.strftime("%m/%d/%Y, %H:%M:%S") -->
+    <!-- <iframe src='44.py' scrolling='no' frameborder='0'></iframe> -->
+  </body>
+</html>

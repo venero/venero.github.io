@@ -1,0 +1,7 @@
+print(3 < 2)
+print(3 \< 2)
+print(3 &#60 2)
+print(3 "&#60" 2)
+print(3 "<" 2)
+print(3 "\<" 2)
+print(3 "&lt;" 2)

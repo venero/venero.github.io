@@ -1,0 +1,7 @@
+buggy,,修复代码中的错误,ispal(x)：假设x是列表，如果列表是回文，则返回True，否则返回False,buggy(n)，假设s是一个字符串且n是正整数，如果s的前n个字符组成一个回文，则返回'Yes'，否则返回'No',（代码中包含错误）
+assert,,在求平方根的函数中添加断言
+average,,根据total和count计算平均数
+averagefun,,在函数中根据total和count计算平均数
+ratios0,,计算两个列表中元素的商,假设vect1和vect2是长度相同的数值型列表,返回一个包含vect1[i]/vect2[i]中有意义的值的列表
+ratios1,,使用传统的错误检测方法实现ratios函数
+number,,判断一个字符串是否是有效数字

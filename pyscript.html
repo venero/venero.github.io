@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PyScript for CS1001 by Shengan Zheng</title>
+    <!-- <link rel="icon" type="image/png" href="favicon.png" /> -->
+    <link rel="stylesheet" href="https://pyscript.net/alpha/pyscript.css" />
+    <script defer src="https://pyscript.net/alpha/pyscript.js"></script>
+  </head>
+  <body>
+    <td>
+      <div style='float: left; text-align: left'><p id="title"></p></div>
+      <div style='float: right; text-align: right'><a href="#" onClick="document.location.reload()">Refresh</a></div>
+    </td>
+    <br>
+    <!-- <div id="box"><embed id="CodeNumber" type="text/html" src="44.py"></div> -->
+    <script>
+      function getQueryString(name) {
+        var reg = new RegExp("(^|&)"+ name +"=([^&]*)(&|$)");
+        var r = window.location.search.substr(1).match(reg);
+        if (r!=null) return decodeURI(r[2]); return null;
+      }
+      // Mode result: show python result
+      // Mode norepl: don't show python repl
+      // Example: pyscript.html?py=hello
+      var py = getQueryString("py");  
+      var norepl = getQueryString("norepl");    
+      var result = getQueryString("result");
+      var pyurl = "https://raw.githubusercontent.com/cisc106/hello-world/master/" + py + ".py";
+      // document.getElementById("title").innerHTML = document.getElementById("CodeNumber").outerHTML;
+      
+      document.getElementById("title").innerHTML = "Code #" + py;
+
+    </script>
+
+    <input type="text" id="displayBox" name="displayBox" value="0" hidden=true>
+
+
+    <!-- This is the current date and time, as computed by Python: -->
+    <!--  src="https://raw.githubusercontent.com/cisc106/hello-world/master/hello.py" -->
+    <!-- <py-script src="https://raw.githubusercontent.com/cisc106/hello-world/master/hello.py">
+    </py-script> -->
+    <!-- <py-repl id="test" auto-generate="true">
+    </py-repl> -->
+
+    <dev id="py-repl-shengan"></dev>
+    <dev id="py-script-shengan"></dev>
+
+    <script>
+      // if (py) alert(py);
+      // if (norepl) alert(norepl);
+      // if (result) alert(result);
+      var ready = false;
+      function urlToBlob() {
+        let file_url = pyurl
+        let xhr = new XMLHttpRequest();
+        pycode = "none"
+        xhr.open("get", file_url, true);
+        xhr.responseType = "blob";
+        xhr.onload = function () {
+          pycode = "xhr.onload"
+          if (this.status == 200) {
+            console.log(this.response)
+            const reader = new FileReader()
+            reader.onload = function () {
+              console.log('reader.result', reader.result)
+              pycode = reader.result
+              ready = true;
+            }
+            reader.readAsText(this.response);
+          }
+        };
+        xhr.send();
+      }
+      urlToBlob()
+
+      x = 0
+      var check = function() {
+        if (ready === true) {
+          if (!norepl) document.getElementById("py-repl-shengan").innerHTML = "<py-repl id=\"py-repl-code\" auto-generate=\"true\">"+pycode+"</py-repl>";
+          if (result) document.getElementById("py-script-shengan").innerHTML = "<py-script id=\"py-script-code\" >"+pycode+"</py-script>";
+          document.getElementById("displayBox").value="code loaded";
+          return;
+        }
+        
+        x = x+1
+        document.getElementById("displayBox").value=x
+        setTimeout(check, 100);
+      }
+      
+      check();
+
+    </script>
+    <!-- <iframe ></iframe> -->
+    <!-- from datetime import datetime
+    now = datetime.now()
+    now.strftime("%m/%d/%Y, %H:%M:%S") -->
+    <!-- <iframe src='44.py' scrolling='no' frameborder='0'></iframe> -->
+  </body>
+</html>

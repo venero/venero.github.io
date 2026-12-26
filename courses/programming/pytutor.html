@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta http-equiv="Access-Control-Allow-Origin" content="*" >
+    <title>PyScript for CS1001 by Shengan Zheng</title>
+    <link rel="icon" href="images/sjtupy.png" />
+    <!-- <link rel="stylesheet" href="https://pyscript.net/alpha/pyscript.css" /> -->
+    <!-- <script defer src="https://pyscript.net/alpha/pyscript.js"></script> -->
+  </head>
+  <body>
+    <td>
+      <div style='float: left; text-align: left' id="title"></div>
+      <div style='float: right; text-align: right'><a href="#" onClick="document.location.reload()">Refresh</a></div>
+    </td>
+    <br>
+    <!-- <div id="box"><embed id="CodeNumber" type="text/html" src="44.py"></div> -->
+    <script>
+      function getQueryString(name) {
+        var reg = new RegExp("(^|&)"+ name +"=([^&]*)(&|$)");
+        var r = window.location.search.substr(1).match(reg);
+        if (r!=null) return decodeURI(r[2]); return null;
+      }
+      var py = getQueryString("py");
+      if (!py) py="welcome"
+      var ch = getQueryString("ch");
+      var pyurl = "" + py + ".py";
+      if (ch) pyurl = "ch-" + ch + "/" + py + ".py";
+      // var pyurl = "https://raw.githubusercontent.com/cisc106/hello-world/master/" + py + ".py";
+      // document.getElementById("title").innerHTML = document.getElementById("CodeNumber").outerHTML;
+      
+      document.getElementById("title").innerHTML = "<b>Code #" + py + "</b>";
+
+    </script>
+
+    <div id="displayBox" hidden=true>initializing</div>
+    <!-- <script>
+      document.getElementById("displayBox").innerHTML = "initializing";
+    </script> -->
+    <!-- <input type="text" id="displayBox" name="displayBox" value="0" hidden=true> -->
+
+
+    <!-- This is the current date and time, as computed by Python: -->
+    <!--  src="https://raw.githubusercontent.com/cisc106/hello-world/master/hello.py" -->
+    <!-- <py-script src="https://raw.githubusercontent.com/cisc106/hello-world/master/hello.py">
+    </py-script> -->
+    <!-- <py-repl id="test" auto-generate="true">
+    </py-repl> -->
+
+    <dev id="py-tutor-shengan"></dev>
+
+    <script>
+      // if (py) alert(py);
+      var ready = false;
+      function urlToBlob() {
+        let file_url = pyurl
+        let xhr = new XMLHttpRequest();
+        pycode = "none"
+        xhr.open("get", file_url, true);
+        xhr.responseType = "blob";
+        xhr.onload = function () {
+          pycode = "xhr.onload"
+          if (this.status == 200) {
+            console.log(this.response)
+            const reader = new FileReader()
+            reader.onload = function () {
+              console.log('reader.result', reader.result)
+              pycode = reader.result
+              ready = true;
+            }
+            reader.readAsText(this.response);
+          }
+        };
+        xhr.send();
+      }
+      urlToBlob()
+
+      function URLencode(sStr) { return escape(sStr).replace(/\+/g, '%2B').replace(/\"/g,'%22').replace(/\'/g, '%27').replace(/\//g,'%2F');}
+
+      x = 0
+      var check = function() {
+        if (ready === true) {
+          // alert(URLencode(pycode))
+          pyframe = "<iframe width=\"100%\" height=\"600\" frameborder=\"0\" src=\"https://pythontutor.com/iframe-embed.html#code="+URLencode(pycode)+"&codeDivHeight=400&codeDivWidth=450&cumulative=false&curInstr=0&heapPrimitives=nevernest&origin=opt-frontend.js&py=3&rawInputLstJSON=%5B%5D&textReferences=false\"> </iframe>";
+          // alert(pyframe);
+          // "<py-repl id=\"py-repl-code\" auto-generate=\"true\">"+pycode+"</py-repl>";
+          document.getElementById("py-tutor-shengan").innerHTML = pyframe;
+          // document.getElementById("displayBox").value="code loaded";
+          document.getElementById("displayBox").innerHTML = "code loaded";
+          return;
+        }
+        
+        x = x+1
+        // document.getElementById("displayBox").value=x
+        document.getElementById("displayBox").innerHTML = x;
+        setTimeout(check, 100);
+      }
+      
+      check();
+
+    </script>
+
+  </body>
+</html>

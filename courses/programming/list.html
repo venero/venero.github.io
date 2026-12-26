@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <p id="htitle">Code list for CS1001 by Shengan Zheng</p>
+    <link rel="icon" href="images/sjtupy.png" />
+    <link rel="stylesheet" href="https://pyscript.net/releases/2022.06.1/pyscript.css" />
+  </head>
+  <body>
+    <td>
+      <div style='float: left; text-align: left' id="title"></div>
+    </td>
+    <br>
+    <br>
+
+    <p id="list"></p>
+
+    <script>
+      function getQueryString(name) {
+        var reg = new RegExp("(^|&)"+ name +"=([^&]*)(&|$)");
+        var r = window.location.search.substr(1).match(reg);
+        if (r!=null) return decodeURI(r[2]); return null;
+      }
+      var ch = getQueryString("ch");      
+      var csvurl = "ch-" + ch + "/contents.csv";
+      // alert(csvurl)      
+      document.getElementById("title").innerHTML = "<font size=\"5\"><b>Code list for Lecture " + ch + "</b></font>";      
+      document.getElementById("htitle").innerHTML = "<title>Code list for Lecture " + ch + " of CS1001</title>";
+    </script>
+    
+    <script>
+      var ready = false;
+      function urlToBlob() {
+        let xhr = new XMLHttpRequest();
+        contents = "none"
+        xhr.open("get", csvurl, true);
+        xhr.responseType = "blob";
+        xhr.onload = function () {
+          contents = "xhr.onload"
+          if (this.status == 200) {
+            console.log(this.response)
+            const reader = new FileReader()
+            reader.onload = function () {
+              console.log('reader.result', reader.result)
+              contents = reader.result
+              ready = true;
+            }
+            reader.readAsText(this.response);
+          }
+        };
+        xhr.send();
+      }
+      urlToBlob()
+
+      x = 0
+      var check = function() {
+        // if (ready === false) {
+        if (ready === true) {
+          // alert(contents)
+          
+          var entries = contents.split('\n');
+          let text = "";
+          let local = "";
+          for (let i = 0; i < entries.length; i++) {
+            local = entries[i].split(',');
+            text += "<b>"
+            text += local[0]
+            text += "</b> ("
+            if (!local[1]) {
+              text += "<font color=\"blue\"><a href=\"pyscript.html?py="+local[0]+"&ch="+ch+"\" onClick=\"document.location.reload()\">PyScript</a></font></div>"
+              text += ") ("
+              text += "<font color=\"blue\"><a href=\"pytutor.html?py="+local[0]+"&ch="+ch+"\" onClick=\"document.location.reload()\">PyTutor</a></font></div>"
+            }
+            else 
+              text += "<font color=\"blue\"><a href=\"pyscript.html?py="+local[0]+"&ch="+ch+"&pypath="+local[1]+"\" onClick=\"document.location.reload()\">PyScript</a></font></div>"              
+            text += ") ("
+            text += "<font color=\"blue\"><a href=\""+"ch-"+ch+"/"+local[0]+".py"+"\" onClick=\"document.location.reload()\">PyCode</a></font></div>"
+            text += ")<br>"
+            for (let j = 2; j < local.length; j++) {
+            text += "&nbsp\t- " + local[j] + "<br>";
+            }
+          }
+          // alert(text)
+          document.getElementById("list").innerHTML = text;
+          return;
+        }
+        
+        x = x + 1
+        setTimeout(check, 100);
+      }
+      
+      check();
+
+    </script>
+    
+  </body>
+</html>

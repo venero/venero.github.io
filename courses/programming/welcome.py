@@ -1,0 +1,1 @@
+print("Welcome to CS1001. Have fun!")

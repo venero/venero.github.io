@@ -1,0 +1,5 @@
+binarytree,,二叉树类的实现
+dfs,binarytree,深度优先搜索算法
+dfspath,binarytree,深度优先搜索算法,返回节点全局路径
+dfsordered,binarytree,对有序二叉树的深度优先搜索
+bfs,binarytree,广度优先搜索算法

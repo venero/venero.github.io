@@ -1,0 +1,43 @@
+{% if post.read_time %}
+  {% assign words1 = post.content | strip_html | strip_newlines | split: "" | size %}
+  <!-- {% assign words1 = post.content | strip_html | strip_newlines | size %}
+  {% assign words2 = post.content | strip_html | size %}
+  {% assign words3 = post.content | size %} -->
+{% elsif page.read_time %}
+  {% assign words2 = page.content | strip_html | strip_newlines | split: "" | size %}
+  <!-- {% assign words = page.content | strip_html | strip_newlines | size %}
+  {% assign words5 = page.content | strip_html | size %}
+  {% assign words6 = page.content | size %} -->
+  <!-- https://github.com/jekyll/jekyll/issues/1921 -->
+  <!-- {% assign words = page.content | strip_html | number_of_words %} -->
+{% endif %}
+
+<!-- {% if words2 > words1 %} -->
+<!-- {% assign words = words2 %} -->
+<!-- {% else %}
+  {% assign words = words1 %}
+{% endif %} -->
+<!-- 
+{% assign words = words | default: 0 %}
+{% assign words1 = words1 | default: 0 %}
+{% assign words2 = words2 | default: 0 %}
+{% assign words3 = words3 | default: 0 %}
+{% assign words4 = words4 | default: 0 %}
+{% assign words5 = words5 | default: 0 %}
+{% assign words6 = words6 | default: 0 %} -->
+
+{{ words2 }} characters,
+<!-- {{ words1 }} {{ words2 }}  -->
+<!-- {{ words3 }} {{ words4 }} {{ words5 }} {{ words6 }} -->
+
+{% if site.words_per_minute %}
+  {% if words2 < 180 %}
+	  {{ site.data.ui-text[site.locale].less_than | default: "less than" }} 1 {{ site.data.ui-text[site.locale].minute_read | default: "minute read" }}
+	{% elsif words2 < 360 %}
+	  1 {{ site.data.ui-text[site.locale].minute_read | default: "minute read" }}
+	{% else %}
+	  {{ words2 | divided_by:site.words_per_minute }} {{ site.data.ui-text[site.locale].minute_read | default: "minute read" }}
+	{% endif %}
+{% else %}
+  {{ site.data.ui-text[site.locale].undefined_wpm | "Undefined parameter words_per_minute at _config.yml" }}
+{% endif %}
